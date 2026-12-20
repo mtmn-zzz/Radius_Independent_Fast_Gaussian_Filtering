@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title></title><link href="static/css/bulma.min.css" rel="stylesheet"/><link href="static/css/bulma-carousel.min.css" rel="stylesheet"/><link href="static/css/index.css" rel="stylesheet"/><link href="static/css/template.css?v=3" rel="stylesheet"/><script defer="" src="content.js?v=5"></script><script defer="" src="static/js/bulma-carousel.min.js"></script><script defer="" src="app.js?v=2"></script><script defer="" src="static/js/fontawesome.all.min.js"></script>
+<link rel="stylesheet" href="static/css/evaluation.css?v=3">
+<script defer src="static/js/evaluation.js?v=3"></script>
+</head>
+<body id="top">
+<section class="hero">
+<div class="hero-body">
+<div class="container is-max-desktop">
+<div class="columns is-centered">
+<div class="column has-text-centered">
+<h1 class="title is-1 publication-title" data-slot="title"></h1>
+<h1 data-slot="venue" style="font-size:1.5rem"></h1>
+<div class="is-size-5 publication-authors" data-slot="authors"></div>
+<div class="is-size-5 publication-authors" data-slot="authorNote"></div>
+<div class="is-size-5 publication-authors" data-slot="affiliations"></div>
+<div class="is-size-5 publication-authors" data-slot="logos"></div>
+<div class="is-size-5 publication-authors" data-slot="groupLogo"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="hero is-light is-small">
+<div class="hero-body">
+<div class="container">
+<div class="carousel results-carousel" data-slot="videos" id="results-carousel"></div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container is-max-desktop">
+<div class="columns is-centered has-text-centered">
+<div class="column is-three-quarters">
+<h2 class="title is-3" data-slot="abstractHeading"></h2>
+<div class="content has-text-justified" data-slot="abstractHtml"></div>
+</div>
+</div>
+</div>
+<section class="mt-5 mb-5 has-text-centered" aria-labelledby="method-heading">
+<div class="container is-max-desktop mb-5">
+<div class="columns is-centered">
+<div class="column is-four-fifths">
+<h2 class="title is-3" id="method-heading" data-slot="methodHeading"></h2>
+<p class="content has-text-justified" data-slot="methodHtml"></p>
+</div>
+</div>
+</div>
+<div class="container" style="max-width:1120px">
+<div class="columns is-centered is-vcentered">
+<figure class="column is-7">
+<img src="content/images/pipeline.png" style="display:block;width:100%;max-width:620px;height:auto;margin-inline:auto" width="2600" height="1041" alt="StreamGauss pipeline showing offline weight optimization and online downsampling, filtering, and upsampling.">
+</figure>
+<figure class="column is-5">
+<img src="content/images/process.png" style="display:block;width:100%;max-width:465px;height:auto;margin-inline:auto" width="1946" height="2600" alt="Worked examples of the StreamGauss stages, interpolation weights, and kernel errors.">
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section class="section streamgauss-evaluation" id="evaluation" aria-labelledby="evaluation-heading">
+<div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered" id="evaluation-heading" data-slot="evaluationHeading"></h2>
+<div class="evaluation-layout">
+  <div class="content has-text-justified" data-slot="evaluationHtml"></div>
+  <div class="evaluation-toolbar">
+    <div class="controls" id="sigma-controls" role="group" aria-label="Gaussian standard deviation for both charts"></div>
+    <div class="controls" role="group" aria-label="Scatter plot PSNR mode">
+      <button type="button" id="absolute-psnr" aria-pressed="false">Absolute PSNR</button>
+      <button type="button" id="relative-psnr" aria-pressed="true">Gap to FFT</button>
+    </div>
+  </div>
+  <p id="takeaway" class="takeaway" aria-live="polite"></p>
+  <div class="charts">
+    <section class="evaluation-card" aria-labelledby="scatter-title">
+      <h3 id="scatter-title">Speed–quality trade-off</h3>
+      <div class="plot-wrap">
+        <svg id="scatter-chart" viewBox="0 0 580 350" role="group" aria-label="Runtime and PSNR trade-off"></svg>
+        <div class="point-tooltip" aria-hidden="true" hidden></div>
+      </div>
+    </section>
+    <section class="evaluation-card" aria-labelledby="runtime-title">
+      <h3 id="runtime-title">Runtime vs. σ</h3>
+      <div class="plot-wrap">
+        <svg id="runtime-chart" viewBox="0 0 580 350" role="group" aria-label="Runtime by Gaussian standard deviation"></svg>
+        <div class="point-tooltip" aria-hidden="true" hidden></div>
+      </div>
+    </section>
+  </div>
+  <div class="evaluation-methods">
+    <div class="legend" id="evaluation-legend" aria-label="Methods shown in the charts"></div>
+    <div class="controls" role="group" aria-label="Methods for both charts">
+      <button type="button" id="runtime-default">Key methods</button>
+      <button type="button" id="runtime-all">All methods</button>
+    </div>
+  </div>
+  <details>
+    <summary>Choose methods</summary>
+    <div class="choices" id="runtime-choices"></div>
+  </details>
+  <p class="axis-hint" id="scatter-hint"></p>
+</div>
+</div>
+</section>
+<section class="section" id="result" aria-labelledby="result-heading">
+<div class="container is-max-desktop">
+<div class="columns is-centered has-text-centered">
+<div class="column is-four-fifths">
+<h2 class="title is-3" id="result-heading" data-slot="resultHeading"></h2>
+<div class="publication-video" data-slot="resultVideo"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container is-max-desktop">
+<div class="columns is-centered">
+<div class="column is-full-width">
+<h2 class="title is-3" data-slot="referencesHeading"></h2>
+<div class="content has-text-justified" data-slot="references"></div>
+</div>
+</div>
+</div>
+</section>
+<div class="container">
+<div class="columns is-centered">
+<div class="column is-8">
+<div class="content">
+</div>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>

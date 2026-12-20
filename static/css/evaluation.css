@@ -1,0 +1,57 @@
+@scope (.streamgauss-evaluation) {
+* { box-sizing: border-box; }
+  h3 { font-size: 1.18rem; letter-spacing: -.02em; margin: 0 0 .4rem; }
+  .axis-hint, .takeaway { margin: 0 0 .65rem; }
+  .muted { color: #4c5f75; }
+  .evaluation-layout { max-width: 1000px; margin-inline: auto; }
+  .charts { display: grid; gap: 1rem; }
+  @media (min-width: 900px) {
+    .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .evaluation-card { background: white; border: 1px solid #dce4ee; border-radius: 14px; min-width: 0; padding: clamp(14px, 2vw, 22px); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; min-height: 36px; margin: .6rem 0; font-size: .85rem; }
+  .evaluation-toolbar, .evaluation-methods { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem 1rem; }
+  .evaluation-toolbar { margin-bottom: .45rem; }
+  .evaluation-toolbar .controls, .evaluation-methods .controls { margin: 0; }
+  .evaluation-methods { margin-top: .8rem; }
+  .plot-wrap { position: relative; margin-bottom: .55rem; }
+  .point-tooltip {
+    position: absolute;
+    z-index: 2;
+    max-width: min(240px, 100%);
+    padding: .5rem .7rem;
+    border: 1px solid #cbd7e3;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 14px #17283b1f;
+    color: #294157;
+    font-size: .8rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  .point-tooltip > * { display: block; }
+  .point-tooltip strong { color: #17283b; }
+  .takeaway { margin: .35rem 0 .8rem; color: #08469b; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .axis-hint { font-size: .83rem; color: #4c5f75; margin-top: .6rem; }
+  button { background: white; border: 1px solid #cbd7e3; color: #294157; border-radius: 6px; font: inherit; cursor: pointer; padding: .3rem .55rem; }
+  button[aria-pressed=true] { background: #e5effe; color: #08469b; border-color: #81abe9; font-weight: 650; }
+  :is(button, summary, input, .point):focus-visible { outline: 2px solid #0d62d1; outline-offset: 3px; }
+  svg { width: 100%; display: block; overflow: visible; }
+  .tick { font-size: 12px; fill: #4c5f75; }
+  .axis-label { font-size: 13px; fill: #283d52; font-weight: 650; }
+  .grid { stroke: #e2e9f1; }
+  .axis { stroke: #8194a9; }
+  .sigma-band { fill: #e4efff; }
+  .sigma-tick { fill: #08469b; font-weight: 700; }
+  .point { cursor: crosshair; }
+  .point:focus { stroke: #123451; stroke-width: 3px; }
+  .ours-label { fill: #074ba9; font-size: 12px; font-weight: 750; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: .35rem .7rem; font-size: .79rem; }
+  .legend span, .method-option { display: inline-flex; align-items: center; gap: .35rem; }
+  .legend .ours { color: #074ba9; font-weight: 750; }
+  .swatch { width: .65rem; height: .65rem; border-radius: 50%; display: inline-block; flex: none; }
+  details { margin-top: .8rem; font-size: .85rem; }
+  summary { cursor: pointer; font-weight: 600; color: #294157; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(146px,1fr)); gap: .2rem .5rem; margin-top: .6rem; }
+}

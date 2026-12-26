@@ -4,6 +4,8 @@
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title></title><link href="static/css/bulma.min.css" rel="stylesheet"/><link href="static/css/bulma-carousel.min.css" rel="stylesheet"/><link href="static/css/index.css" rel="stylesheet"/><link href="static/css/template.css?v=3" rel="stylesheet"/><script defer="" src="content.js?v=5"></script><script defer="" src="static/js/bulma-carousel.min.js"></script><script defer="" src="app.js?v=2"></script><script defer="" src="static/js/fontawesome.all.min.js"></script>
 <link rel="stylesheet" href="static/css/evaluation.css?v=3">
 <script defer src="static/js/evaluation.js?v=3"></script>
+<link rel="stylesheet" href="static/css/visual-comparison.css?v=1">
+<script defer src="static/js/visual-comparison.js?v=1"></script>
 </head>
 <body id="top">
 <section class="hero">
@@ -59,6 +61,79 @@
 </div>
 </div>
 </section>
+</section>
+<section id="visual-comparison" aria-labelledby="comparison-heading">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol viewBox="0 0 24 24" id="vc-expand"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></symbol>
+    <symbol viewBox="0 0 24 24" id="vc-cross"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="vc-film"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m10 0h4M3 15h4m10 0h4"/></symbol>
+    <symbol viewBox="0 0 24 24" id="vc-photo"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="m3 17 5-5 3.5 3.5 5-6 5 6"/><circle cx="9" cy="8" r="1"/></symbol>
+    <symbol viewBox="0 0 24 24" id="vc-reset"><path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 1.8 6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="vc-back"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol viewBox="0 0 24 24" id="vc-next"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol viewBox="0 0 24 24" id="vc-down"><path d="m5 9 7 7 7-7"/></symbol>
+  </svg>
+  <div class="sg-review">
+    <header>
+      <h2 id="comparison-heading">Visual Comparison</h2>
+      <p>Drag the white divider to compare each method on the left with StreamGauss on the right.</p>
+    </header>
+    <div class="scene-row">
+      <div class="scenes" id="vc-scenes" role="group" aria-label="Scene"></div>
+      <button type="button" class="group-link" id="vc-category"><svg aria-hidden="true"><use href="#vc-film"/></svg><span>Video frames</span></button>
+    </div>
+    <section aria-label="Comparison controls" class="toolbar">
+      <div class="sigma group" role="group" aria-label="Gaussian standard deviation"></div>
+      <div class="modes group" role="group" aria-label="View">
+        <button type="button" data-view="image" aria-pressed="true">Filtered images</button>
+        <button type="button" data-view="error" aria-pressed="false">Error maps</button>
+      </div>
+      <div class="actions">
+        <label class="sync"><input type="checkbox" id="vc-link"><span aria-hidden="true"></span>Sync sliders</label>
+        <button type="button" class="icon-btn" id="vc-resetBtn" title="Center all dividers" aria-label="Center all dividers"><svg aria-hidden="true"><use href="#vc-reset"/></svg></button>
+      </div>
+    </section>
+    <p class="error-note" hidden>Each error map shows the difference from the exact Gaussian. Compare brightness only within a pair.</p>
+    <div class="gallery" role="group" aria-label="Image comparisons" aria-busy="true"></div>
+    <p role="status" id="vc-status" class="sr"></p>
+    <button type="button" class="retry" hidden>Retry loading images</button>
+    <noscript>Enable JavaScript to drag the dividers in the comparisons.</noscript>
+  </div>
+  <template id="vc-comparison">
+    <figure class="pair">
+      <div class="stage" role="slider" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+        <div class="plane right"><canvas width="640" height="360"></canvas></div>
+        <div class="plane left"><canvas width="640" height="360"></canvas></div>
+        <div class="divider" aria-hidden="true"><span class="grip"></span></div>
+      </div>
+      <figcaption>
+        <span class="sg-label tag-left"></span>
+        <span class="sg-label tag-right"></span>
+      </figcaption>
+      <button type="button" class="open"><svg aria-hidden="true"><use href="#vc-expand"/></svg></button>
+    </figure>
+  </template>
+  <dialog class="zoom" aria-labelledby="vc-detail-name">
+    <div class="detail-top">
+      <h3 id="vc-detail-name"></h3>
+      <button type="button" id="vc-close" class="icon-btn" aria-label="Close enlarged view" autofocus><svg aria-hidden="true"><use href="#vc-cross"/></svg></button>
+    </div>
+    <div class="detail-body"></div>
+    <p class="error-note unavailable" role="status" hidden></p>
+    <div class="detail-bar">
+      <div class="stepper">
+        <button type="button" id="vc-prev" aria-label="Previous comparison" class="icon-btn"><svg aria-hidden="true"><use href="#vc-back"/></svg></button>
+        <span id="vc-count"></span>
+        <button type="button" id="vc-nextBtn" aria-label="Next comparison" class="icon-btn"><svg aria-hidden="true"><use href="#vc-next"/></svg></button>
+      </div>
+      <div class="modes group" role="group" aria-label="Enlarged view">
+        <button type="button" data-view="image" aria-pressed="true">Filtered images</button>
+        <button type="button" data-view="error" aria-pressed="false">Error maps</button>
+      </div>
+      <div class="sigma group" role="group" aria-label="Gaussian standard deviation"></div>
+    </div>
+    <p class="error-note" hidden>Compare error brightness only within a pair.</p>
+  </dialog>
 </section>
 <section class="section streamgauss-evaluation" id="evaluation" aria-labelledby="evaluation-heading">
 <div class="container is-max-desktop">
